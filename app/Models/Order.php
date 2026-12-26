@@ -10,6 +10,9 @@ use Override;
 class Order extends Model
 {
     protected $guarded = [];
+    protected $attributes = [
+        'status' => OrderStatus::IN_WORK,
+    ];
 
     public function items(): HasMany
     {
