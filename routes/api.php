@@ -18,4 +18,6 @@ Route::prefix('auth')->group(function () {
     Route::post('logout', [AuthenticationController::class, 'logout'])->middleware('auth:sanctum');
 });
 
-Route::post('orders', [OrderController::class, 'store'])->middleware(['auth:sanctum']);
+Route::apiResource('orders', OrderController::class)
+    ->except('destroy', 'update')
+    ->middleware(['auth:sanctum']);

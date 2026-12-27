@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Filters\OrderFilter;
+use App\Http\Requests\IndexOrderRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
@@ -10,20 +12,18 @@ use App\Services\OrderService;
 class OrderController extends Controller
 {
     public function __construct(
-        private OrderService $orderService
+        private OrderService $orderService,
+        private OrderFilter $orderFilter
     ) {}
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(IndexOrderRequest $request)
     {
-        //
+        $builder = $request->user()->orders();
+        $res = $this->orderFilter->apply($builder, $request);
+
+        return $res->paginate()->toResourceCollection();
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreOrderRequest $request)
     {
         $order = $this->orderService->createOrder(
@@ -35,26 +35,12 @@ class OrderController extends Controller
         return $order->toResource();
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Order $order)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateOrderRequest $request, Order $order)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Order $order)
     {
         //
     }
