@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\AuthenticationController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin'], function () {
@@ -16,3 +17,5 @@ Route::prefix('auth')->group(function () {
 
     Route::post('logout', [AuthenticationController::class, 'logout'])->middleware('auth:sanctum');
 });
+
+Route::post('orders', [OrderController::class, 'store'])->middleware(['auth:sanctum']);
