@@ -29,13 +29,16 @@ class OrderService
 
         $productIds = $orderProducts->map(fn($item) => $item->productId);
         $products = Product::whereIn('id', $productIds)->get();
+        if ($products->count() == 0) throw new DomainException('Empty order');
+
         $this->validateProductsCount($products, $productIdQtyArr);
 
-        $orderItems = $products->map(fn($product) => new OrderItem([
-            'cost' => $product->price,
-            'quantity' => $productIdQtyArr[$product->id],
-            'product_id' => $product->id
-        ]));
+        $orderItems = $products->map(
+            fn($product) => new OrderItem([
+                'cost' => $product->price,
+                'quantity' => $productIdQtyArr[$product->id],
+            ])->product()->associate($product)
+        );
 
         $orderSum = $orderItems->sum('total');
 
@@ -48,7 +51,9 @@ class OrderService
                 'total_amount' => $orderSum,
             ]);
 
-            $order->items()->saveMany($orderItems);
+            $orderItems = $order->items()->saveMany($orderItems);
+            $order->setRelation('items', $orderItems);
+
             return $order;
         });
     }
