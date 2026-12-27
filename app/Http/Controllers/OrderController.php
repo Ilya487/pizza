@@ -8,6 +8,7 @@ use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
 use App\Services\OrderService;
+use Illuminate\Support\Facades\Gate;
 
 class OrderController extends Controller
 {
@@ -37,7 +38,9 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
-        //
+        Gate::authorize('view', $order);
+        $order->load('items');
+        return $order->toResource();
     }
 
     public function update(UpdateOrderRequest $request, Order $order)
