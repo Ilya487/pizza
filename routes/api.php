@@ -10,7 +10,7 @@ Route::group([
     'prefix' => 'admin',
     'middleware' => ['auth:sanctum', 'can:admin-access']
 ], function () {
-    Route::apiResource('products', ProductController::class)->except('index', 'show');
+    Route::apiResource('products', ProductController::class);
     Route::apiResource('orders', AdminOrderController::class)->except('destroy', 'store');
 });
 
