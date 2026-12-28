@@ -1,16 +1,17 @@
 <?php
 
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
-use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::group([
     'prefix' => 'admin',
     'middleware' => ['auth:sanctum', 'can:admin-access']
 ], function () {
-    Route::apiResource('products', ProductController::class)->whereNumber('product');
+    Route::apiResource('products', AdminProductController::class)->whereNumber('product');
     Route::apiResource('orders', AdminOrderController::class)->except('destroy', 'store')->whereNumber('order');
 });
 
@@ -30,3 +31,5 @@ Route::apiResource('orders', OrderController::class)
     ->except('destroy', 'update')
     ->middleware(['auth:sanctum'])
     ->whereNumber('order');
+
+Route::apiResource('products', ProductController::class)->only('index', 'show')->whereNumber('product');
