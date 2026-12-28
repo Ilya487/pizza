@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthenticationController extends Controller
@@ -27,7 +28,7 @@ class AuthenticationController extends Controller
         $token = $user->createToken(name: 'api_token', expiresAt: now()->plus(hours: 1))->plainTextToken;
 
         return response()->json([
-            'user' => $user,
+            'user' => $user->toResource(),
             'token' => $token
         ]);
     }
@@ -39,5 +40,10 @@ class AuthenticationController extends Controller
         return response()->json([
             'message' => 'Logged out successfully'
         ]);
+    }
+
+    public function user(Request $request)
+    {
+        return $request->user()->toResource();
     }
 }

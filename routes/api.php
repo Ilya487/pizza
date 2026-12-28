@@ -20,7 +20,10 @@ Route::prefix('auth')->group(function () {
         Route::post('login', [AuthenticationController::class, 'login']);
     });
 
-    Route::post('logout', [AuthenticationController::class, 'logout'])->middleware('auth:sanctum');
+    Route::middleware(['auth:sanctum'])->group(function () {
+        Route::get('user', [AuthenticationController::class, 'user']);
+        Route::post('logout', [AuthenticationController::class, 'logout']);
+    });
 });
 
 Route::apiResource('orders', OrderController::class)
