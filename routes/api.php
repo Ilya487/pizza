@@ -1,12 +1,17 @@
 <?php
 
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
-Route::group(['prefix' => 'admin'], function () {
+Route::group([
+    'prefix' => 'admin',
+    'middleware' => ['auth:sanctum', 'can:admin-access']
+], function () {
     Route::apiResource('products', ProductController::class)->except('index', 'show');
+    Route::apiResource('orders', AdminOrderController::class)->except('destroy', 'store');
 });
 
 Route::prefix('auth')->group(function () {
