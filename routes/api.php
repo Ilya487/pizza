@@ -10,8 +10,8 @@ Route::group([
     'prefix' => 'admin',
     'middleware' => ['auth:sanctum', 'can:admin-access']
 ], function () {
-    Route::apiResource('products', ProductController::class);
-    Route::apiResource('orders', AdminOrderController::class)->except('destroy', 'store');
+    Route::apiResource('products', ProductController::class)->whereNumber('product');
+    Route::apiResource('orders', AdminOrderController::class)->except('destroy', 'store')->whereNumber('order');
 });
 
 Route::prefix('auth')->group(function () {
@@ -28,4 +28,5 @@ Route::prefix('auth')->group(function () {
 
 Route::apiResource('orders', OrderController::class)
     ->except('destroy', 'update')
-    ->middleware(['auth:sanctum']);
+    ->middleware(['auth:sanctum'])
+    ->whereNumber('order');

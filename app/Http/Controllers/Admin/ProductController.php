@@ -40,5 +40,8 @@ class ProductController extends Controller
         return $products->paginate()->toResourceCollection();
     }
 
-    public function show() {}
+    public function show(Product $product)
+    {
+        return $product->toResource();
+    }
 }
