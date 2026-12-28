@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Filters\OrderFilter;
 use App\Http\Requests\IndexOrderRequest;
 use App\Http\Requests\StoreOrderRequest;
-use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
 use App\Services\OrderService;
 use Illuminate\Support\Facades\Gate;
@@ -41,10 +40,5 @@ class OrderController extends Controller
         Gate::authorize('view', $order);
         $order->load('items');
         return $order->toResource();
-    }
-
-    public function update(UpdateOrderRequest $request, Order $order)
-    {
-        //
     }
 }

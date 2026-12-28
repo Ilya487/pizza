@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Dto\OrderDetailDto;
 use App\Dto\OrderProductDto;
+use App\Enum\OrderStatus;
 use App\Enum\ProductType;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -56,6 +57,14 @@ class OrderService
 
             return $order;
         });
+    }
+
+    public function changeStatus(Order $order, OrderStatus $orderStatus): Order
+    {
+        $order->changeStatus($orderStatus);
+        $order->save();
+
+        return $order;
     }
 
     /**

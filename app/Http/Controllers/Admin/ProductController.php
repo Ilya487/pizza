@@ -2,13 +2,19 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Filters\ProductFilter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreProductRequest;
 use App\Http\Requests\Admin\UpdateProductRequest;
+use App\Http\Requests\IndexProductRequest;
 use App\Models\Product;
 
 class ProductController extends Controller
 {
+    public function __construct(
+        private ProductFilter $productFilter
+    ) {}
+
     public function store(StoreProductRequest $request)
     {
         $product = Product::create($request->validated());
@@ -25,5 +31,17 @@ class ProductController extends Controller
     {
         $product->delete();
         return response()->noContent();
+    }
+
+    public function index(IndexProductRequest $request)
+    {
+        $products = $this->productFilter->apply(Product::query(), $request);
+
+        return $products->paginate()->toResourceCollection();
+    }
+
+    public function show(Product $product)
+    {
+        return $product->toResource();
     }
 }

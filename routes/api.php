@@ -1,12 +1,17 @@
 <?php
 
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
-Route::group(['prefix' => 'admin'], function () {
-    Route::apiResource('products', ProductController::class)->except('index', 'show');
+Route::group([
+    'prefix' => 'admin',
+    'middleware' => ['auth:sanctum', 'can:admin-access']
+], function () {
+    Route::apiResource('products', ProductController::class)->whereNumber('product');
+    Route::apiResource('orders', AdminOrderController::class)->except('destroy', 'store')->whereNumber('order');
 });
 
 Route::prefix('auth')->group(function () {
@@ -15,9 +20,13 @@ Route::prefix('auth')->group(function () {
         Route::post('login', [AuthenticationController::class, 'login']);
     });
 
-    Route::post('logout', [AuthenticationController::class, 'logout'])->middleware('auth:sanctum');
+    Route::middleware(['auth:sanctum'])->group(function () {
+        Route::get('user', [AuthenticationController::class, 'user']);
+        Route::post('logout', [AuthenticationController::class, 'logout']);
+    });
 });
 
 Route::apiResource('orders', OrderController::class)
     ->except('destroy', 'update')
-    ->middleware(['auth:sanctum']);
+    ->middleware(['auth:sanctum'])
+    ->whereNumber('order');
