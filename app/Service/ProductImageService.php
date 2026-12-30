@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Models\Product;
 use App\Models\ProductImage;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class ProductImageService
@@ -66,5 +67,17 @@ class ProductImageService
     {
         $image->delete();
         Storage::disk('public')->delete($image->path);
+    }
+
+    public function setMainImage(ProductImage $image): ProductImage
+    {
+        if ($image->is_main) return $image;
+
+        DB::transaction(function () use ($image) {
+            ProductImage::mainImage()->update(['is_main' => false]);
+            $image->update(['is_main' => true]);
+        });
+
+        return $image;
     }
 }

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Admin\Requests\UpdateProductImageRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreProductImageRequest;
 use App\Models\Product;
@@ -20,7 +19,10 @@ class ProductImageController extends Controller
         $this->productImageService->attachImages($product, $request->file('files'));
     }
 
-    public function update(UpdateProductImageRequest $request, ProductImage $productImage) {}
+    public function update(Product $product, ProductImage $image)
+    {
+        return $this->productImageService->setMainImage($image)->toResource();
+    }
 
     public function destroy(Product $product, ProductImage $image)
     {
