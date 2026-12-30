@@ -22,5 +22,9 @@ class ProductImageController extends Controller
 
     public function update(UpdateProductImageRequest $request, ProductImage $productImage) {}
 
-    public function destroy(ProductImage $productImage) {}
+    public function destroy(Product $product, ProductImage $image)
+    {
+        $this->productImageService->deleteImage($image);
+        return response()->noContent();
+    }
 }

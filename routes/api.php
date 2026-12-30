@@ -15,7 +15,8 @@ Route::group([
     Route::apiResource('products', AdminProductController::class)->whereNumber('product');
     Route::apiResource('orders', AdminOrderController::class)->except('destroy', 'store')->whereNumber('order');
 
-    Route::apiResource('products/{product}/images', ProductImageController::class)->except('index', 'show');
+    Route::apiResource('products/{product}/images', ProductImageController::class)->only('store', 'update');
+    Route::delete('products/{product}/images/{image:id}', [ProductImageController::class, 'destroy']);
 });
 
 Route::prefix('auth')->group(function () {

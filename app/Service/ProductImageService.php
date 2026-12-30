@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Models\Product;
+use App\Models\ProductImage;
 use Illuminate\Support\Facades\Storage;
 
 class ProductImageService
@@ -59,5 +60,11 @@ class ProductImageService
         if (! empty($failedImages)) {
             throw new \RuntimeException('не удалось сохранить изображения: ' . implode(', ', $failedImages));
         }
+    }
+
+    public function deleteImage(ProductImage $image)
+    {
+        $image->delete();
+        Storage::disk('public')->delete($image->path);
     }
 }
